@@ -1,0 +1,13 @@
+#-------------------------------
+[POWEROFTEAMWORK]
+Name = Power of Teamwrk
+Description = Raises Attack and Speed for each ally with this ability.
+#-------------------------------
+[PERFECTPITCH]
+Name = Perfect Pitch
+Description = Boosts sound-based moves and reduces damage from sound-based attacks.
+#-------------------------------
+[PARASITE]
+Name = Parasite
+Description = The Pokémon passes on its parasite to its Attacker.
+#-------------------------------

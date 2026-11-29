@@ -1,0 +1,4 @@
+Name         = Rusty's Abilities
+Version      = 0.5
+Essentials   = 22
+Credits      = Rusty_The_Robot
