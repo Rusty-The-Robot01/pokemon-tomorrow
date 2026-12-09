@@ -3,6 +3,7 @@ Audio/
 Graphics/
 Plugins/*
 !Plugins/RustysMnATest
+!Plugins/Nexodeon Pause Menu
 Screenshots/
 
 # Data folder, but not Data/Scripts folder or messages_core.dat
@@ -33,3 +34,4 @@ Thumbs.db
 # Temp files
 
 ~*
+Plugins/Nexodeon Pause Menu/meta.txt
