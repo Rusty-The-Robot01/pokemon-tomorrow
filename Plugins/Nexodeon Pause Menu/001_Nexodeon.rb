@@ -1,4 +1,4 @@
-# Pokémon Essentials v22 - Nexodeon Pause Menu.
+# Pokémon Essentials v22 - based on the supplied UI scripts.
 module NexodeonPause
   ROOT = 'Graphics/UI/Nexodeon Pause Menu/'
   COLUMNS = 3
@@ -26,12 +26,27 @@ module NexodeonPause
     slot = index - base
     n = [count - base, PER_PAGE].min
     target = slot
+
     case direction
-    when :left; target -= 1 if slot % COLUMNS > 0
-    when :right; target += 1 if slot % COLUMNS < COLUMNS - 1
-    when :up; target -= COLUMNS if slot >= COLUMNS
-    when :down; target += COLUMNS if slot + COLUMNS < n
+    when :left
+      if slot % COLUMNS == 0
+       return flip(index, count, -1)
+      end
+      target -= 1
+
+    when :right
+      if slot % COLUMNS == COLUMNS - 1 || slot + 1 >= n
+        return flip(index, count, 1)
+      end
+      target += 1
+
+    when :up
+      target -= COLUMNS if slot >= COLUMNS
+
+    when :down
+      target += COLUMNS if slot + COLUMNS < n
     end
+
     return (target >= 0 && target < n) ? base + target : index
   end
 end
@@ -56,7 +71,7 @@ class UI::NexodeonPauseMenuVisuals < UI::PauseMenuVisuals
     @phone_y = (Graphics.height - 376) / 2
     add_icon_sprite(:phone, @phone_x, @phone_y, NexodeonPause::ROOT + 'phone')
     @sprites[:phone].z = 100
-    add_icon_sprite(:wallpaper, @phone_x + 12, @phone_y + 42, NexodeonPause::ROOT + 'wallpaper')
+    add_icon_sprite(:wallpaper, @phone_x + 15, @phone_y + 53, NexodeonPause::ROOT + 'wallpaper')
     @sprites[:wallpaper].z = 101
     add_overlay(:overlay, 192, 376)
     @sprites[:overlay].x = @phone_x
@@ -109,12 +124,20 @@ class UI::NexodeonPauseMenuVisuals < UI::PauseMenuVisuals
     bitmap = @sprites[:overlay].bitmap
     bitmap.clear
     pbSetSmallFont(bitmap)
-    draw_text(_INTL('APPS'), 20, 46, theme: :white)
+    # Decorative signal and battery indicators; clock uses local system time.
+    draw_text(Time.now.strftime('%H:%M'), 23, 61, theme: :white)
+    4.times do |i|
+      bitmap.fill_rect(133 + i * 4, 73 - (i + 1) * 3, 3, (i + 1) * 3, Color.new(244, 230, 206))
+    end
+    bitmap.fill_rect(151, 62, 17, 10, Color.new(244, 230, 206))
+    bitmap.fill_rect(153, 64, 13, 6, Color.new(27, 87, 86))
+    bitmap.fill_rect(154, 65, 11, 4, Color.new(244, 230, 206))
+    bitmap.fill_rect(168, 65, 2, 4, Color.new(244, 230, 206))
     page = NexodeonPause.page(@index)
     start = page * NexodeonPause::PER_PAGE
     @ids.slice(start, NexodeonPause::PER_PAGE).to_a.each_with_index do |id, slot|
       x = 20 + (slot % 3) * 51
-      y = 75 + (slot / 3) * 72
+      y = 112 + (slot / 3) * 64
       bitmap.blt(x, y, @bitmaps[:button].bitmap, Rect.new(0, 0, 46, 46))
       icon = @bitmaps[id] || @bitmaps[:generic]
       bitmap.blt(x + 7, y + 7, icon.bitmap, Rect.new(0, 0, 32, 32))
@@ -124,7 +147,7 @@ class UI::NexodeonPauseMenuVisuals < UI::PauseMenuVisuals
       while label.length > 1 && bitmap.text_size(label).width > 49
         label = label[0...-1]
       end
-      draw_text(label, x + 23, y + 51, align: :center, theme: :white)
+      draw_text(label, x + 23, y + 48, align: :center, theme: :white)
     end
     pages = (@ids.length + 8) / 9
     if pages > 1
@@ -132,11 +155,11 @@ class UI::NexodeonPauseMenuVisuals < UI::PauseMenuVisuals
         pages.times do |i|
           x = 94 - (pages * 9 - 3) / 2 + i * 9
           color = i == page ? Color.new(232, 216, 181) : Color.new(82, 123, 118)
-          bitmap.fill_rect(x + 1, 315, 3, 5, color)
-          bitmap.fill_rect(x, 316, 5, 3, color)
+          bitmap.fill_rect(x + 1, 307, 3, 5, color)
+          bitmap.fill_rect(x, 308, 5, 3, color)
         end
       else
-        draw_text("#{page + 1}/#{pages}", 94, 316, align: :center, theme: :white)
+        draw_text("#{page + 1}/#{pages}", 94, 307, align: :center, theme: :white)
       end
     end
     id = @ids[@index]
@@ -203,3 +226,4 @@ MenuHandlers.add(:pause_menu, :town_map, {
     next pbFlyToNewLocation
   }
 })
+
