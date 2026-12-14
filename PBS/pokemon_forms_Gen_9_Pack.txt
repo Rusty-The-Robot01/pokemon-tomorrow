@@ -1,0 +1,12 @@
+﻿# See the documentation on the wiki to learn how to edit this file.
+#-------------------------------
+[GRENINJA,4]
+PokedexForm = 3
+FormName = Mega Greninja
+MegaStone = GRENINJITE
+UnmegaForm = 1
+BaseStats = 72,125,77,142,133,81
+BaseExp = 315
+Abilities = PROTEAN
+Pokedex = This Pokémon spins a giant shuriken at high speed to make it float, then clings to it upside down to catch opponents unawares.
+Generation = 9

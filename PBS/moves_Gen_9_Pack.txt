@@ -1,0 +1,66 @@
+﻿# See the documentation on the wiki to learn how to edit this file.
+#-------------------------------
+[BLAZINGTORQUE]
+Name = Blazing Torque
+Type = FIRE
+Category = Physical
+Power = 80
+Accuracy = 100
+TotalPP = 10
+Target = NearOther
+FunctionCode = StarmobileBurnTarget
+Flags = CanProtect,CannotMetronome
+EffectChance = 30
+Description = This move is only used by a Starmobile. It may leave the target with a burn.
+#-------------------------------
+[COMBATTORQUE]
+Name = Combat Torque
+Type = FIGHTING
+Category = Physical
+Power = 100
+Accuracy = 100
+TotalPP = 10
+Target = NearOther
+FunctionCode = StarmobileParalyzeTarget
+Flags = CanProtect,CannotMetronome
+EffectChance = 30
+Description = This move is only used by a Starmobile. It may paralyze the target.
+#-------------------------------
+[MAGICALTORQUE]
+Name = Magical Torque
+Type = FAIRY
+Category = Physical
+Power = 100
+Accuracy = 100
+TotalPP = 10
+Target = NearOther
+FunctionCode = StarmobileConfuseTarget
+Flags = CanProtect,CannotMetronome
+EffectChance = 30
+Description = This move is only used by a Starmobile. It may confuse the target.
+#-------------------------------
+[NOXIOUSTORQUE]
+Name = Noxious Torque
+Type = POISON
+Category = Physical
+Power = 100
+Accuracy = 100
+TotalPP = 10
+Target = NearOther
+FunctionCode = StarmobilePoisonTarget
+Flags = CanProtect,CannotMetronome
+EffectChance = 30
+Description = This move is only used by a Starmobile. It may poison the target.
+#-------------------------------
+[WICKEDTORQUE]
+Name = Wicked Torque
+Type = DARK
+Category = Physical
+Power = 80
+Accuracy = 100
+TotalPP = 10
+Target = NearOther
+FunctionCode = StarmobileSleepTarget
+Flags = CanProtect,CannotMetronome
+EffectChance = 10
+Description = This move is only used by a Starmobile. It may put the target to sleep.

@@ -1,0 +1,66 @@
+﻿# See the documentation on the wiki to learn how to edit this file.
+#-------------------------------
+[SPIKES]
+Name = Spikes
+Type = GROUND
+Category = Physical
+Power = 40
+Accuracy = 100
+TotalPP = 20
+Target = NearOther
+FunctionCode = StartSplintersTarget
+Flags = CanProtect,CanMirrorMove
+EffectChance = 100
+Description = The user lays a trap of sharp spikes at the target's feet. The splinters left behind by this attack as spikes under the target.
+#-------------------------------
+[STEALTHROCK]
+Name = Stealth Rock
+Type = ROCK
+Category = Physical
+Power = 40
+Accuracy = 100
+TotalPP = 20
+Target = NearOther
+FunctionCode = StartSplintersTarget
+Flags = CanProtect,CanMirrorMove
+EffectChance = 100
+Description = The user launches countless stones at the target. Stone splinters left behind by this attack float around the target.
+#-------------------------------
+[STONEAXE]
+Name = Stone Axe
+Type = ROCK
+Category = Physical
+Power = 65
+Accuracy = 90
+TotalPP = 15
+Target = NearOther
+FunctionCode = StartSplintersTarget
+Flags = Contact,CanProtect,CanMirrorMove,Slicing
+EffectChance = 100
+Description = The user swings its stone axes at the target. Stone splinters left behind by this attack float around the target.
+#-------------------------------
+[CEASELESSEDGE]
+Name = Ceaseless Edge
+Type = DARK
+Category = Physical
+Power = 65
+Accuracy = 90
+TotalPP = 15
+Target = NearOther
+FunctionCode = StartSplintersTarget
+Flags = Contact,CanProtect,CanMirrorMove,Slicing
+EffectChance = 100
+Description = The user slashes its shell blade at the target. Shell splinters left behind by this attack as spikes under the target.
+#-------------------------------
+[PINMISSILE]
+Name = Pin Missile
+Type = BUG
+Category = Physical
+Power = 40
+Accuracy = 100
+TotalPP = 20
+Target = NearOther
+FunctionCode = StartSplintersTarget4Turns
+Flags = CanProtect,CanMirrorMove
+Description = Sharp spikes are shot at the target. Spike splinters left behind by this attack continue to damage the target for several turns.
+#-------------------------------

@@ -1,0 +1,5 @@
+﻿# See the documentation on the wiki to learn how to edit this file.
+#-------------------------------
+[SPECIALORDER]
+Name = Special Order
+Description = When the Pokémon enters a battle, its Sp. Atk stat is boosted by 1 stage.
